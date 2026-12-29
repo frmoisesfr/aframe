@@ -36,6 +36,6 @@ A-Frame 1.8.0, aframe-extras 7.7.0, AR.js 3.4.8 y MindAR 1.2.5.
 ## Licencias
 
 - Imágenes, panorámicas, modelos y sonidos de `recursos/`: CC0 1.0. El marcador Hiro y los datos de cámara proceden de AR.js (MIT).
-- El manual incluye A-Frame, aframe-extras, AR.js y MindAR (MIT), highlight.js (BSD) y las tipografías Unbounded, Lexend y JetBrains Mono (SIL Open Font License). La tipografía Roboto procede de A-Frame (Apache 2.0).
+- El manual incluye A-Frame, aframe-extras, AR.js y MindAR (MIT), highlight.js (BSD) y las tipografías Sora, Lexend y JetBrains Mono (SIL Open Font License). La tipografía Roboto procede de A-Frame (Apache 2.0).
 
 Autor: Moisés Fernández Ruiz ([@frMoisesfr](https://github.com/frMoisesfr)).
