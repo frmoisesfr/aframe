@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cartel aumentado. Fase 2</title>
+    <script>window.AFRAME_CDN_ROOT = "../../recursos/cdn/";</script>
+    <script src="../../lib/aframe.min.js"></script>
+    <script src="../../lib/mindar-image-aframe.prod.js"></script>
+    <script src="cartel.js"></script>
+  </head>
+  <body>
+    <a-scene id="escena" mindar-image="imageTargetSrc: ../../recursos/ra/postal.mind; uiScanning: no; uiLoading: no; uiError: no; filterMinCF: 0.0005; filterBeta: 5"
+      xr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+      <a-light type="ambient" intensity="1.4"></a-light>
+      <a-light type="directional" intensity="1.6" position="1 2 3"></a-light>
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+      <a-entity id="cartel" mindar-image-target="targetIndex: 0">
+        <!-- Un marco para comprobar que encaja -->
+        <a-entity id="marco">
+          <a-box position="0 0.35 0.02" width="1.06" height="0.035" depth="0.05" color="#FFC65D"></a-box>
+          <a-box position="0 -0.35 0.02" width="1.06" height="0.035" depth="0.05" color="#FFC65D"></a-box>
+          <a-box position="-0.515 0 0.02" width="0.035" height="0.7" depth="0.05" color="#FFC65D"></a-box>
+          <a-box position="0.515 0 0.02" width="0.035" height="0.7" depth="0.05" color="#FFC65D"></a-box>
+        </a-entity>
+            <!-- Obras -->
+            <a-entity id="obras">
+              <a-torus class="obra" position="-0.3 0.08 0" radius="0.1" radius-tubular="0.03" color="#EF2D5E"></a-torus>
+              <a-dodecahedron class="obra" position="0 -0.16 0" radius="0.1" color="#4CC3D9"></a-dodecahedron>
+              <a-torus-knot class="obra" position="0.3 0.08 0" radius="0.08" radius-tubular="0.022" color="#7BC8A4"></a-torus-knot>
+            </a-entity>
+      </a-entity>
+    </a-scene>
+  </body>
+</html>

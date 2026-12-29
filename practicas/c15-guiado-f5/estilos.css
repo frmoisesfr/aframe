@@ -1,0 +1,19 @@
+.ficha {
+  position: fixed; right: 16px; top: 16px; z-index: 10; width: min(280px, 76vw); box-sizing: border-box;
+  padding: 20px; border-radius: 14px; background: #fff; color: #3a2415; font: 15px/1.5 system-ui; box-shadow: 0 8px 30px #0003;
+}
+.ficha h2 { margin: 0 30px 6px 0; font-size: 1.25rem; }
+.ficha p { margin: 0 0 12px; }
+.ficha strong { font-size: 1.3rem; margin-right: 8px; }
+.ficha a { display: block; text-align: center; padding: 11px; border-radius: 9px; background: #6b4226; color: #fff; font-weight: 600; text-decoration: none; }
+#cerrar { position: absolute; right: 10px; top: 8px; width: 36px; height: 36px; border: 0; background: none; font-size: 24px; color: inherit; cursor: pointer; }
+
+.portada {
+  position: fixed; inset: 0; z-index: 30; display: grid; align-content: end; justify-items: start; gap: 10px;
+  padding: 7vw; background: linear-gradient(#3a241500, #3a2415ee 70%); color: #fff; font: 17px/1.5 system-ui; transition: opacity 0.6s, visibility 0.6s;
+}
+.portada h1 { margin: 0; font-size: clamp(2rem, 7vw, 3.6rem); line-height: 1; }
+.portada p { margin: 0; max-width: 44ch; }
+.portada button { font: 600 17px system-ui; padding: 13px 24px; border: 0; border-radius: 10px; background: #ffc65d; color: #3a2415; cursor: pointer; }
+.portada button:disabled { opacity: 0.6; }
+.portada.fuera { opacity: 0; visibility: hidden; }

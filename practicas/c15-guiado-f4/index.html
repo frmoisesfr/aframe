@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>La sala de Taller Nogal. Fase 4</title>
+    <script>window.AFRAME_CDN_ROOT = "../../recursos/cdn/";</script>
+    <link rel="stylesheet" href="estilos.css" />
+    <script src="../../lib/aframe.min.js"></script>
+    <script src="../../lib/aframe-extras.min.js"></script>
+    <script src="productos.js"></script>
+    <script src="componentes.js"></script>
+    <script src="sala.js"></script>
+  </head>
+  <body>
+    <aside id="ficha" class="ficha" aria-live="polite" hidden>
+      <button type="button" id="cerrar" aria-label="Cerrar la ficha">×</button>
+      <h2 id="f-nombre"></h2>
+      <p id="f-texto"></p>
+      <p><strong id="f-precio"></strong> <span id="f-alto"></span></p>
+      <a id="f-pedir" href="#">Pedir información</a>
+    </aside>
+    <a-scene background="color: #F1E6D6" shadow="type: pcf" cursor="rayOrigin: mouse" raycaster="objects: .clicable">
+      <a-assets timeout="12000">
+        <img id="tex-suelo" src="../../recursos/img/madera.jpg" alt="">
+        <a-mixin id="pared" geometry="primitive: plane" material="color: #FBF7F0"></a-mixin>
+      </a-assets>
+
+      <!-- Luz -->
+      <a-light type="hemisphere" color="#FFFFFF" ground-color="#D9B98F" intensity="1.25"></a-light>
+      <a-light type="directional" color="#FFF0D6" intensity="1.9" position="4 5 1" target="#centro"
+        light="castShadow: true; shadowMapWidth: 2048; shadowMapHeight: 2048; shadowCameraLeft: -5; shadowCameraRight: 5; shadowCameraTop: 5; shadowCameraBottom: -5"></a-light>
+      <a-entity id="centro" position="0 0 -2.5"></a-entity>
+
+      <!-- Visitante -->
+      <a-entity id="soporte" position="0 0 1.4">
+        <a-camera wasd-controls="acceleration: 40"></a-camera>
+        <a-entity laser-controls="hand: left" raycaster="objects: .clicable; far: 14"></a-entity>
+        <a-entity laser-controls="hand: right" raycaster="objects: .clicable; far: 14"></a-entity>
+      </a-entity>
+
+      <!-- Sala de 7 x 9 metros -->
+      <a-entity id="arquitectura">
+        <a-plane id="suelo" class="clicable" teletransporte="soporte: #soporte" src="#tex-suelo" repeat="5 6" rotation="-90 0 0" position="0 0 -2" width="7" height="9" shadow="receive: true"></a-plane>
+        <a-entity mixin="pared" position="0 1.6 -6.5" geometry="width: 7; height: 3.2" shadow="receive: true"></a-entity>
+        <a-entity mixin="pared" position="-3.5 1.6 -2" rotation="0 90 0" geometry="width: 9; height: 3.2"></a-entity>
+        <a-box position="3.5 0.2 -2" width="0.08" height="0.4" depth="9" color="#6B4226"></a-box>
+        <a-box position="3.5 1.6 0.4" width="0.08" height="3.2" depth="0.08" color="#6B4226"></a-box>
+        <a-box position="3.5 1.6 -4.2" width="0.08" height="3.2" depth="0.08" color="#6B4226"></a-box>
+        <a-text value="Taller Nogal" font="../../recursos/fuentes/lexend-msdf.json" negate="false" align="center" width="13" color="#6B4226" position="0 2.6 -6.45"></a-text>
+      </a-entity>
+        <!-- Paisaje -->
+        <a-entity position="2.4 1.5 -0.9" ventana-360="foto: ../../recursos/360/cala.jpg; ocultar: #arquitectura, [expositor], #panel, #pie"></a-entity>
+        <a-cylinder id="pie" position="2.4 0.58 -0.9" radius="0.05" height="1.16" color="#6B4226" shadow></a-cylinder>
+      <!-- Productos -->
+      <a-entity position="-2.3 0 -1.4" expositor="producto: nora"></a-entity>
+      <a-entity position="-2.3 0 -4.2" expositor="producto: faro"></a-entity>
+      <a-entity position="0 0 -4.6" expositor="producto: tito; peana: 0.4"></a-entity>
+      <a-entity position="2.1 0 -3.4" expositor="producto: lumo; peana: 0.7"></a-entity>
+      <!-- Panel para el visor -->
+      <a-entity id="panel" position="1.2 1.6 -6.4" visible="false">
+        <a-plane width="1.9" height="1" material="shader: flat; color: #6B4226"></a-plane>
+        <a-text id="panel-nombre" font="../../recursos/fuentes/lexend-msdf.json" negate="false" align="center" width="3" color="#FFC65D" position="0 0.28 0.01"></a-text>
+        <a-text id="panel-texto" font="../../recursos/fuentes/lexend-msdf.json" negate="false" align="center" width="1.7" wrap-count="34" position="0 -0.05 0.01"></a-text>
+        <a-text id="panel-precio" font="../../recursos/fuentes/lexend-msdf.json" negate="false" align="center" width="2.8" position="0 -0.34 0.01"></a-text>
+      </a-entity>
+    </a-scene>
+  </body>
+</html>

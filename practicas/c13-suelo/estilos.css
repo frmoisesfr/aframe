@@ -1,0 +1,1 @@
+.aviso { position: fixed; left: 50%; top: 18px; translate: -50%; z-index: 10; margin: 0; padding: 10px 16px; border-radius: 12px; background: #fff; color: #1a1233; font: 600 15px/1.35 system-ui; text-align: center; width: max-content; max-width: 88vw; }

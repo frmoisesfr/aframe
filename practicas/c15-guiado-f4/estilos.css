@@ -1,0 +1,9 @@
+.ficha {
+  position: fixed; right: 16px; top: 16px; z-index: 10; width: min(280px, 76vw); box-sizing: border-box;
+  padding: 20px; border-radius: 14px; background: #fff; color: #3a2415; font: 15px/1.5 system-ui; box-shadow: 0 8px 30px #0003;
+}
+.ficha h2 { margin: 0 30px 6px 0; font-size: 1.25rem; }
+.ficha p { margin: 0 0 12px; }
+.ficha strong { font-size: 1.3rem; margin-right: 8px; }
+.ficha a { display: block; text-align: center; padding: 11px; border-radius: 9px; background: #6b4226; color: #fff; font-weight: 600; text-decoration: none; }
+#cerrar { position: absolute; right: 10px; top: 8px; width: 36px; height: 36px; border: 0; background: none; font-size: 24px; color: inherit; cursor: pointer; }

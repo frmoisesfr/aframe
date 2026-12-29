@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ejemplo 13.1. Un personaje que sale de la postal</title>
+    <script>window.AFRAME_CDN_ROOT = "../../recursos/cdn/";</script>
+    <script src="../../lib/aframe.min.js"></script>
+    <script src="../../lib/aframe-extras.min.js"></script>
+    <script src="../../lib/mindar-image-aframe.prod.js"></script>
+  </head>
+  <body>
+    <a-scene mindar-image="imageTargetSrc: ../../recursos/ra/postal.mind; uiScanning: no; uiLoading: no; uiError: no"
+      xr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+      <a-assets>
+        <a-asset-item id="robot" src="../../recursos/modelos/robot.glb"></a-asset-item>
+      </a-assets>
+      <a-light type="hemisphere" color="#FFFFFF" ground-color="#BBBBBB" intensity="1.8"></a-light>
+      <a-light type="directional" intensity="1.6" position="1 2 3"></a-light>
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+      <a-entity id="postal" mindar-image-target="targetIndex: 0">
+        <!-- De pie sobre la mesa: la Y del robot apunta hacia fuera de la postal -->
+        <a-entity id="personaje" gltf-model="#robot" rotation="90 0 0" scale="0.26 0.26 0.26" position="0 -0.05 0"
+          animation-mixer="clip: Saludo"></a-entity>
+      </a-entity>
+    </a-scene>
+  </body>
+</html>

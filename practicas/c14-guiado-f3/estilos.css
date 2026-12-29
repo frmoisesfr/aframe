@@ -1,0 +1,12 @@
+.portada {
+  position: fixed; inset: 0; z-index: 30; display: grid; align-content: center; justify-items: start; gap: 12px;
+  padding: 8vw; background: #1a1233; color: #fff; font: 18px/1.5 system-ui; transition: opacity 0.5s;
+}
+.portada h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 3rem); line-height: 1.1; }
+.portada p { margin: 0 0 8px; max-width: 34ch; }
+.portada button {
+  font: 600 18px system-ui; padding: 14px 26px; border: 0; border-radius: 11px;
+  background: #d11f4d; color: #fff; cursor: pointer;
+}
+.portada button:disabled { background: #5b4a8f; }
+.portada.fuera { opacity: 0; pointer-events: none; }

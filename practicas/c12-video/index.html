@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ejemplo 12.3. Un vídeo que se para al dejar de mirar</title>
+    <script>window.AFRAME_CDN_ROOT = "../../recursos/cdn/";</script>
+    <script src="../../lib/aframe.min.js"></script>
+    <script src="../../lib/aframe-ar.js"></script>
+    <script>/* Usa las copias locales de los archivos de AR.js */ { const c = (u) => { const m = String(u).match(/^https:.*(camera_para\.dat|pattern-hiro\.patt)/); return m ? "../../recursos/ra/" + m[1].replace("pattern-hiro", "patt").replace("patt.patt", "patt.hiro") : u; }; const o = XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open = function (a, u, ...r) { return o.call(this, a, c(u), ...r); }; const f = window.fetch.bind(window); window.fetch = (u, x) => f(typeof u === "string" ? c(u) : u, x); }</script>
+    <script src="video.js"></script>
+  </head>
+  <body>
+    <a-scene embedded xr-mode-ui="enabled: false" arjs="sourceType: webcam; debugUIEnabled: false">
+      <a-assets>
+        <video id="anuncio" src="../../recursos/video/anuncio.mp4" loop muted playsinline></video>
+      </a-assets>
+      <a-marker id="marcador" preset="hiro">
+        <a-video src="#anuncio" position="0 0.65 0" width="2.1" height="1.18"></a-video>
+      </a-marker>
+      <a-entity camera></a-entity>
+    </a-scene>
+  </body>
+</html>

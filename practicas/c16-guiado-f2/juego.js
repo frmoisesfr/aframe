@@ -1,0 +1,71 @@
+AFRAME.registerComponent('estrellas', {
+  schema: { cantidad: { type: 'int', default: 800 } },
+  init() {
+    const T = AFRAME.THREE, puntos = [], v = new T.Vector3();
+    for (let i = 0; i < this.data.cantidad; i++) {
+      v.randomDirection().multiplyScalar(60 + Math.random() * 60);
+      puntos.push(v.x, v.y, v.z);
+    }
+    const forma = new T.BufferGeometry();
+    forma.setAttribute('position', new T.Float32BufferAttribute(puntos, 3));
+    this.el.setObject3D('mesh', new T.Points(forma, new T.PointsMaterial({ color: '#FFFFFF', size: 0.35 })));
+  }
+});
+
+AFRAME.registerComponent('juego', {
+  init() {
+    this.rocas = [];
+    this.espera = 0;
+    this.meta = new AFRAME.THREE.Vector3(0, -0.6, -2.6);
+    this.reiniciar();
+    this.estado = 'partida';
+  },
+
+  reiniciar() {
+    this.puntos = 0;
+    this.vidas = 3;
+    this.segundos = 0;
+  },
+
+  lanzar() {
+    const roca = this.el.components.pool__roca.requestEntity();
+    if (!roca) return;
+    const angulo = (Math.random() - 0.5) * 1.5;             // unos 85 grados, siempre de frente
+    roca.object3D.position.set(Math.sin(angulo) * 24, 2 + Math.random() * 8, -Math.cos(angulo) * 24);
+    roca.object3D.scale.setScalar(0.8 + Math.random() * 0.8);
+    roca.object3D.visible = true;
+    roca.classList.add('roca');
+    roca.velocidad = 3.2 + this.segundos * 0.06;            // metros por segundo
+    roca.play();
+    this.rocas.push(roca);
+  },
+
+  quitar(roca) {
+    this.rocas = this.rocas.filter((r) => r !== roca);
+    roca.classList.remove('roca');
+    this.el.components.pool__roca.returnEntity(roca);
+  },
+
+  tick(t, dt) {
+    if (this.estado !== 'partida') return;
+    dt = Math.min(dt, 100);                                 // si la pestaña estuvo oculta
+    this.segundos += dt / 1000;
+    this.espera -= dt;
+    if (this.espera <= 0) {
+      this.espera = Math.max(450, 1500 - this.segundos * 20);
+      this.lanzar();
+    }
+    for (const roca of [...this.rocas]) {
+      const p = roca.object3D.position;
+      const falta = p.distanceTo(this.meta);
+      p.lerp(this.meta, Math.min(1, roca.velocidad * dt / 1000 / falta));
+      roca.object3D.rotation.x += dt * 0.0012;
+      roca.object3D.rotation.y += dt * 0.0009;
+      if (falta < 1.7) this.impacto(roca);
+    }
+  },
+
+  impacto(roca) {
+    this.quitar(roca);
+  }
+});

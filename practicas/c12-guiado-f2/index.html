@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carta aumentada. Fase 2</title>
+    <script>window.AFRAME_CDN_ROOT = "../../recursos/cdn/";</script>
+    <script src="../../lib/aframe.min.js"></script>
+    <script src="../../lib/aframe-ar.js"></script>
+    <script>/* Usa las copias locales de los archivos de AR.js */ { const c = (u) => { const m = String(u).match(/^https:.*(camera_para\.dat|pattern-hiro\.patt)/); return m ? "../../recursos/ra/" + m[1].replace("pattern-hiro", "patt").replace("patt.patt", "patt.hiro") : u; }; const o = XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open = function (a, u, ...r) { return o.call(this, a, c(u), ...r); }; const f = window.fetch.bind(window); window.fetch = (u, x) => f(typeof u === "string" ? c(u) : u, x); }</script>
+    <script src="carta.js"></script>
+  </head>
+  <body>
+    <a-scene embedded xr-mode-ui="enabled: false" arjs="sourceType: webcam; debugUIEnabled: false">
+      <a-marker id="marcador" type="pattern" url="../../recursos/ra/marcador-a.patt"
+        smooth="true" smooth-count="8" smooth-tolerance="0.01" smooth-threshold="3">
+
+        <!-- Hamburguesa -->
+        <a-entity class="plato" id="hamburguesa">
+          <a-cylinder position="0 0.03 0" radius="0.75" height="0.06" color="#F4EAD8"></a-cylinder>
+          <a-cylinder position="0 0.15 0" radius="0.42" height="0.16" color="#D98E3F"></a-cylinder>
+          <a-cylinder position="0 0.27 0" radius="0.46" height="0.12" color="#5B3A24"></a-cylinder>
+          <a-box position="0 0.345 0" rotation="0 20 0" width="0.78" height="0.03" depth="0.78" color="#FFC65D"></a-box>
+          <a-cylinder position="0 0.39 0" radius="0.48" height="0.05" color="#58BD7D"></a-cylinder>
+          <a-cylinder position="0 0.44 0" radius="0.41" height="0.06" color="#D11F2D"></a-cylinder>
+          <a-sphere position="0 0.46 0" radius="0.44" theta-length="90" scale="1 0.75 1" color="#D98E3F"></a-sphere>
+        </a-entity>
+          <!-- Cartel -->
+          <a-entity position="0 0.95 -0.65">
+            <a-plane width="1.9" height="0.62" material="shader: flat; color: #1A1233"></a-plane>
+            <a-text id="nombre" value="La Clásica" font="../../recursos/fuentes/lexend-msdf.json" negate="false"
+              align="center" width="3.6" color="#FFC65D" position="0 0.13 0.01"></a-text>
+            <a-text id="datos" value="11,50 €   gluten, lácteos" font="../../recursos/fuentes/lexend-msdf.json" negate="false"
+              align="center" width="2.2" color="#FFFFFF" position="0 -0.13 0.01"></a-text>
+          </a-entity>
+      </a-marker>
+      <a-entity camera></a-entity>
+    </a-scene>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ejemplo 13.2. Un diorama por capas</title>
+    <script>window.AFRAME_CDN_ROOT = "../../recursos/cdn/";</script>
+    <script src="../../lib/aframe.min.js"></script>
+    <script src="../../lib/mindar-image-aframe.prod.js"></script>
+  </head>
+  <body>
+    <a-scene mindar-image="imageTargetSrc: ../../recursos/ra/postal.mind; uiScanning: no; uiLoading: no; uiError: no"
+      xr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+      <a-entity mindar-image-target="targetIndex: 0">
+        <a-plane position="0 0 0.01" width="1" height="0.667" material="shader: flat; color: #F2726B"></a-plane>
+        <a-circle position="0.18 0.1 0.05" radius="0.12" material="shader: flat; color: #FFC65D"></a-circle>
+        <a-entity id="lejos" position="0 0 0.1">
+          <a-triangle vertex-a="-0.3 0.12 0" vertex-b="-0.5 -0.2 0" vertex-c="0 -0.2 0" material="shader: flat; color: #A13D6B; side: double"></a-triangle>
+          <a-triangle vertex-a="0.25 0.05 0" vertex-b="-0.05 -0.2 0" vertex-c="0.5 -0.2 0" material="shader: flat; color: #A13D6B; side: double"></a-triangle>
+        </a-entity>
+        <a-entity id="cerca" position="0 0 0.22">
+          <a-triangle vertex-a="-0.1 -0.05 0" vertex-b="-0.4 -0.33 0" vertex-c="0.2 -0.33 0" material="shader: flat; color: #3B1F5C; side: double"></a-triangle>
+          <a-plane position="0 -0.27 -0.01" width="1" height="0.13" material="shader: flat; color: #3B1F5C"></a-plane>
+        </a-entity>
+      </a-entity>
+    </a-scene>
+  </body>
+</html>

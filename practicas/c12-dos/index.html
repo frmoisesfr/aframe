@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ejemplo 12.4. Dos marcadores que se relacionan</title>
+    <script>window.AFRAME_CDN_ROOT = "../../recursos/cdn/";</script>
+    <link rel="stylesheet" href="estilos.css" />
+    <script src="../../lib/aframe.min.js"></script>
+    <script src="../../lib/aframe-ar.js"></script>
+    <script>/* Usa las copias locales de los archivos de AR.js */ { const c = (u) => { const m = String(u).match(/^https:.*(camera_para\.dat|pattern-hiro\.patt)/); return m ? "../../recursos/ra/" + m[1].replace("pattern-hiro", "patt").replace("patt.patt", "patt.hiro") : u; }; const o = XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open = function (a, u, ...r) { return o.call(this, a, c(u), ...r); }; const f = window.fetch.bind(window); window.fetch = (u, x) => f(typeof u === "string" ? c(u) : u, x); }</script>
+    <script src="distancia.js"></script>
+  </head>
+  <body>
+    <p id="lectura" class="lectura">Buscando los dos marcadores...</p>
+    <a-scene embedded xr-mode-ui="enabled: false" arjs="sourceType: webcam; debugUIEnabled: false">
+      <a-marker id="m1" preset="hiro">
+        <a-cylinder position="0 0.4 0" radius="0.3" height="0.8" color="#EF2D5E"></a-cylinder>
+      </a-marker>
+      <a-marker id="m2" type="pattern" url="../../recursos/ra/marcador-a.patt">
+        <a-cone position="0 0.45 0" radius-bottom="0.4" height="0.9" color="#4CC3D9"></a-cone>
+      </a-marker>
+      <a-entity camera></a-entity>
+    </a-scene>
+  </body>
+</html>

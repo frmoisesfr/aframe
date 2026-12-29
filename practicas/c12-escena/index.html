@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ejemplo 12.2. Una escena en miniatura</title>
+    <script>window.AFRAME_CDN_ROOT = "../../recursos/cdn/";</script>
+    <script src="../../lib/aframe.min.js"></script>
+    <script src="../../lib/aframe-ar.js"></script>
+    <script>/* Usa las copias locales de los archivos de AR.js */ { const c = (u) => { const m = String(u).match(/^https:.*(camera_para\.dat|pattern-hiro\.patt)/); return m ? "../../recursos/ra/" + m[1].replace("pattern-hiro", "patt").replace("patt.patt", "patt.hiro") : u; }; const o = XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open = function (a, u, ...r) { return o.call(this, a, c(u), ...r); }; const f = window.fetch.bind(window); window.fetch = (u, x) => f(typeof u === "string" ? c(u) : u, x); }</script>
+  </head>
+  <body>
+    <a-scene embedded xr-mode-ui="enabled: false" arjs="sourceType: webcam; debugUIEnabled: false">
+      <a-marker preset="hiro">
+        <a-entity id="maqueta" scale="0.45 0.45 0.45">
+          <a-plane rotation="-90 0 0" width="3" height="3" color="#7BC8A4"></a-plane>
+          <a-box position="0 0.5 0" rotation="0 45 0" color="#4CC3D9"></a-box>
+          <a-sphere position="-1 0.5 1" radius="0.5" color="#EF2D5E"></a-sphere>
+          <a-cylinder position="1 0.75 -0.75" radius="0.35" height="1.5" color="#FFC65D"></a-cylinder>
+          <a-torus position="0 1.1 0" color="#43A367" radius="1" radius-tubular="0.07" rotation="90 0 0"
+            animation="property: rotation; from: 0 0 0; to: 360 360 0; dur: 6000; easing: linear; loop: true"></a-torus>
+        </a-entity>
+      </a-marker>
+      <a-entity camera></a-entity>
+    </a-scene>
+  </body>
+</html>

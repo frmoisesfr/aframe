@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meteoritos, paso a paso. Fase 1</title>
+    <script>window.AFRAME_CDN_ROOT = "../../recursos/cdn/";</script>
+    <script src="../../lib/aframe.min.js"></script>
+    <script src="juego.js"></script>
+  </head>
+  <body>
+    <a-scene background="color: #0B0720" cursor="rayOrigin: mouse" raycaster="objects: .roca; interval: 60">
+      <a-light type="ambient" intensity="0.5" color="#8FA8FF"></a-light>
+      <a-light type="directional" intensity="2.4" position="3 3 2" color="#FFF0D6"></a-light>
+
+      <a-entity id="soporte">
+        <a-camera wasd-controls="enabled: false"></a-camera>
+        <a-entity laser-controls="hand: left" raycaster="objects: .roca; far: 40; interval: 60"></a-entity>
+        <a-entity laser-controls="hand: right" raycaster="objects: .roca; far: 40; interval: 60"></a-entity>
+      </a-entity>
+
+      <a-entity estrellas="cantidad: 1200"></a-entity>
+
+      <!-- El planeta que hay que proteger, a los pies del jugador -->
+      <a-entity position="0 -1.6 -3">
+        <a-sphere radius="1.7" color="#1F6F9E" material="roughness: 0.6"></a-sphere>
+        <a-sphere radius="1.76" material="color: #4CC3D9; opacity: 0.22; transparent: true"></a-sphere>
+      </a-entity>
+    </a-scene>
+  </body>
+</html>

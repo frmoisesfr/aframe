@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>La postal de Taller Nogal</title>
+    <script>window.AFRAME_CDN_ROOT = "../../recursos/cdn/";</script>
+    <link rel="stylesheet" href="estilos.css" />
+    <script src="../../lib/aframe.min.js"></script>
+    <script src="../../lib/aframe-extras.min.js"></script>
+    <script src="../../lib/mindar-image-aframe.prod.js"></script>
+    <script src="postal.js"></script>
+  </head>
+  <body>
+    <p id="ayuda" class="ayuda" role="status">Enfoca la postal con la cámara</p>
+    <a id="visitar" class="visitar" href="../" hidden>Visitar la sala</a>
+
+    <a-scene mindar-image="imageTargetSrc: ../../recursos/ra/postal.mind; uiScanning: no; uiLoading: no; uiError: no"
+      xr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+      <a-light type="hemisphere" color="#FFFFFF" ground-color="#C9B79F" intensity="1.8"></a-light>
+      <a-light type="directional" intensity="1.6" position="1 2 3"></a-light>
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+      <a-entity id="postal" mindar-image-target="targetIndex: 0">
+        <a-entity rotation="90 0 0">
+          <a-entity position="-0.22 0 0.05" scale="0.2 0.2 0.2" gltf-model="../../recursos/modelos/robot.glb" animation-mixer="clip: Saludo"></a-entity>
+          <a-entity position="0.28 0 0.05" scale="0.16 0.16 0.16" gltf-model="../../recursos/modelos/cohete.glb"></a-entity>
+          <a-text value="Taller Nogal" font="../../recursos/fuentes/lexend-msdf.json" negate="false" align="center" width="1.9" color="#FFFFFF" position="0 0.62 -0.1"
+            animation="property: object3D.position.y; from: 0.6; to: 0.66; dur: 1500; dir: alternate; loop: true; easing: easeInOutSine"></a-text>
+        </a-entity>
+      </a-entity>
+    </a-scene>
+  </body>
+</html>

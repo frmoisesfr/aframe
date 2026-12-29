@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Almacén: encuentra los riesgos. Fase 2</title>
+    <script>window.AFRAME_CDN_ROOT = "../../recursos/cdn/";</script>
+    <script src="../../lib/aframe.min.js"></script>
+    <script src="almacen.js"></script>
+  </head>
+  <body>
+    <a-scene background="color: #DDE3EE" cursor="rayOrigin: mouse" raycaster="objects: .clicable">
+      <a-light type="hemisphere" color="#FFFFFF" ground-color="#A9A2BF" intensity="1.5"></a-light>
+      <a-light type="directional" intensity="1.2" position="2 5 2"></a-light>
+
+      <a-entity id="soporte" position="0 0 1">
+        <a-camera></a-camera>
+        <a-entity laser-controls="hand: left" raycaster="objects: .clicable; far: 14"></a-entity>
+        <a-entity laser-controls="hand: right" raycaster="objects: .clicable; far: 14"></a-entity>
+      </a-entity>
+
+      <!-- Nave de 10 x 12 metros -->
+      <a-plane rotation="-90 0 0" position="0 0 -4" width="10" height="12" color="#B8B3C9"></a-plane>
+      <a-plane position="0 2 -10" width="10" height="4" color="#EDEBF4"></a-plane>
+      <a-plane position="-5 2 -4" rotation="0 90 0" width="12" height="4" color="#E3E0EE"></a-plane>
+      <a-plane position="5 2 -4" rotation="0 -90 0" width="12" height="4" color="#E3E0EE"></a-plane>
+      <a-box position="0 0.01 -4" width="1.6" height="0.01" depth="12" color="#FFC65D"></a-box>
+
+      <a-entity position="-3 0 -3.5" rotation="0 90 0" estante></a-entity>
+      <a-entity position="-3 0 -6.5" rotation="0 90 0" estante></a-entity>
+      <a-entity position="3 0 -3.5" rotation="0 -90 0" estante></a-entity>
+      <a-entity position="3 0 -6.5" rotation="0 -90 0" estante></a-entity>
+      <!-- Riesgos -->
+      <a-entity riesgo="texto: Líquido derramado en el pasillo" position="0.35 0 -2.6">
+        <a-circle position="0 0.025 0" rotation="-90 0 0" radius="0.5" material="color: #2F7FB5; roughness: 0.1; opacity: 0.8; transparent: true"></a-circle>
+      </a-entity>
+      <a-entity riesgo="texto: Extintor tapado por cajas; alto: 1.1" position="-3.9 0 -8.8">
+        <a-cylinder position="0 0.75 -0.5" radius="0.12" height="0.55" color="#D11F2D"></a-cylinder>
+        <a-box position="0 0.4 0" width="0.8" height="0.8" depth="0.6" color="#C98B4D"></a-box>
+        <a-box position="0.1 0.95 0" width="0.4" height="0.3" depth="0.4" color="#D9A066"></a-box>
+      </a-entity>
+      <a-entity riesgo="texto: Caja a punto de caer; alto: 0.9" position="2.45 2 -3.1">
+        <a-box position="-0.2 0.32 0" rotation="0 8 24" width="0.6" height="0.5" depth="0.5" color="#8A5A3A"></a-box>
+      </a-entity>
+      <a-entity riesgo="texto: Cable suelto en la zona de paso" position="-0.3 0 -5.6">
+        <a-torus position="0 0.03 0" rotation="90 0 0" radius="0.35" radius-tubular="0.02" arc="250" color="#1A1233"></a-torus>
+        <a-torus position="0.45 0.03 0.1" rotation="90 40 0" radius="0.3" radius-tubular="0.02" arc="200" color="#1A1233"></a-torus>
+      </a-entity>
+
+      <!-- Marcador de resultados, dentro de la escena -->
+      <a-entity position="0 2.45 -4.4">
+        <a-plane width="4.6" height="0.8" material="shader: flat; color: #1A1233"></a-plane>
+        <a-text id="panel" value="Señala los cuatro riesgos" font="../../recursos/fuentes/lexend-msdf.json" negate="false"
+          align="center" width="5.6" position="0 0 0.01"></a-text>
+      </a-entity>
+    </a-scene>
+  </body>
+</html>

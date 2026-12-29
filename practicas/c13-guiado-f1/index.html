@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cartel aumentado. Fase 1</title>
+    <script>window.AFRAME_CDN_ROOT = "../../recursos/cdn/";</script>
+    <script src="../../lib/aframe.min.js"></script>
+    <script src="../../lib/mindar-image-aframe.prod.js"></script>
+  </head>
+  <body>
+    <a-scene id="escena" mindar-image="imageTargetSrc: ../../recursos/ra/postal.mind; uiScanning: no; uiLoading: no; uiError: no; filterMinCF: 0.0005; filterBeta: 5"
+      xr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+      <a-light type="ambient" intensity="1.4"></a-light>
+      <a-light type="directional" intensity="1.6" position="1 2 3"></a-light>
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+      <a-entity id="cartel" mindar-image-target="targetIndex: 0">
+        <!-- Un marco para comprobar que encaja -->
+        <a-entity id="marco">
+          <a-box position="0 0.35 0.02" width="1.06" height="0.035" depth="0.05" color="#FFC65D"></a-box>
+          <a-box position="0 -0.35 0.02" width="1.06" height="0.035" depth="0.05" color="#FFC65D"></a-box>
+          <a-box position="-0.515 0 0.02" width="0.035" height="0.7" depth="0.05" color="#FFC65D"></a-box>
+          <a-box position="0.515 0 0.02" width="0.035" height="0.7" depth="0.05" color="#FFC65D"></a-box>
+        </a-entity>
+      </a-entity>
+    </a-scene>
+  </body>
+</html>

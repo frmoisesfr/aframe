@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>De ejercicio a producto. Fase 2</title>
+    <script>window.AFRAME_CDN_ROOT = "../../recursos/cdn/";</script>
+    <link rel="stylesheet" href="estilos.css" />
+    <script src="../../lib/aframe.min.js"></script>
+    <script src="entrega.js"></script>
+  </head>
+  <body>
+    <section id="portada" class="portada">
+      <h1>Residencial Los Almendros</h1>
+      <p>Pasea por la promoción y descubre qué viviendas quedan libres.</p>
+      <button type="button" id="entrar" disabled>Cargando...</button>
+    </section>
+
+    <a-scene background="color: #C9E7F2" loading-screen="enabled: false">
+      <a-light type="hemisphere" color="#FFFFFF" ground-color="#7BC8A4" intensity="1.6"></a-light>
+      <a-light type="directional" intensity="1.6" position="3 5 2"></a-light>
+      <a-plane rotation="-90 0 0" position="0 0 -6" width="24" height="20" color="#7BC8A4"></a-plane>
+      <a-entity position="0 0.6 0"><a-camera></a-camera></a-entity>
+      <a-entity id="casas"></a-entity>
+      <a-entity gltf-model="../../recursos/modelos/arbol.glb" position="-3.4 0 -4"></a-entity>
+      <a-entity gltf-model="../../recursos/modelos/arbol.glb" position="3.3 0 -5" rotation="0 80 0"></a-entity>
+    </a-scene>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ejemplo 12.1. Una foto con su texto</title>
+    <script>window.AFRAME_CDN_ROOT = "../../recursos/cdn/";</script>
+    <script src="../../lib/aframe.min.js"></script>
+    <script src="../../lib/aframe-ar.js"></script>
+    <script>/* Usa las copias locales de los archivos de AR.js */ { const c = (u) => { const m = String(u).match(/^https:.*(camera_para\.dat|pattern-hiro\.patt)/); return m ? "../../recursos/ra/" + m[1].replace("pattern-hiro", "patt").replace("patt.patt", "patt.hiro") : u; }; const o = XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open = function (a, u, ...r) { return o.call(this, a, c(u), ...r); }; const f = window.fetch.bind(window); window.fetch = (u, x) => f(typeof u === "string" ? c(u) : u, x); }</script>
+  </head>
+  <body>
+    <a-scene embedded xr-mode-ui="enabled: false" arjs="sourceType: webcam; debugUIEnabled: false">
+      <a-marker preset="hiro">
+        <!-- Tumbada sobre el papel -->
+        <a-image id="foto" src="../../recursos/img/postal.jpg" position="0 0.02 0" rotation="-90 0 0" width="1.8" height="1.2"></a-image>
+        <a-plane position="0 0.03 0.85" rotation="-90 0 0" width="1.8" height="0.4" material="shader: flat; color: #1A1233"></a-plane>
+        <a-text value="Abierto de martes a domingo" align="center" width="2.6" position="0 0.04 0.85" rotation="-90 0 0"></a-text>
+      </a-marker>
+      <a-entity camera></a-entity>
+    </a-scene>
+  </body>
+</html>

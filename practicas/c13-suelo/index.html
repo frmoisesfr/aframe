@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ejemplo 13.3. Coloca la silla en tu habitación</title>
+    <script>window.AFRAME_CDN_ROOT = "../../recursos/cdn/";</script>
+    <link rel="stylesheet" href="estilos.css" />
+    <script src="../../lib/aframe.min.js"></script>
+    <script src="suelo.js"></script>
+  </head>
+  <body>
+    <div id="capa"><p id="aviso" class="aviso"></p></div>
+    <a-scene webxr="optionalFeatures: hit-test, dom-overlay; overlayElement: #capa" ar-hit-test="target: #silla"
+      xr-mode-ui="XRMode: ar" background="color: #EDE9F5">
+      <a-light type="hemisphere" color="#FFFFFF" ground-color="#C9BFE6" intensity="1.7"></a-light>
+      <a-light type="directional" intensity="1.6" position="2 4 2"></a-light>
+
+      <!-- Este suelo desaparece al entrar en realidad aumentada -->
+      <a-circle hide-on-enter-ar rotation="-90 0 0" position="0 0 -2.6" radius="1.1" color="#CFC6E6"></a-circle>
+
+      <a-entity id="silla" position="0 0 -2.6" rotation="0 -30 0">
+        <a-box position="0 0.46 0" width="0.5" height="0.08" depth="0.48" color="#EF2D5E"></a-box>
+        <a-box position="0 0.82 -0.22" rotation="-8 0 0" width="0.48" height="0.46" depth="0.06" color="#EF2D5E"></a-box>
+        <a-cylinder position="-0.2 0.21 0.19" radius="0.018" height="0.42" color="#C98B4D"></a-cylinder>
+        <a-cylinder position="0.2 0.21 0.19" radius="0.018" height="0.42" color="#C98B4D"></a-cylinder>
+        <a-cylinder position="-0.2 0.21 -0.19" radius="0.018" height="0.42" color="#C98B4D"></a-cylinder>
+        <a-cylinder position="0.2 0.21 -0.19" radius="0.018" height="0.42" color="#C98B4D"></a-cylinder>
+      </a-entity>
+    </a-scene>
+  </body>
+</html>
